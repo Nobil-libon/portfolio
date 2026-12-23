@@ -1,0 +1,254 @@
+.dw-showcase {
+  container-type: inline-size;
+  margin-left: 6%;
+  color: var(--ink);
+}
+
+/* Only the illustrated interface scales with the width of the artwork. */
+.dw-scene {
+  --line: #e3e9e3;
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 8cqw;
+  font-size: 2.35cqw;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.dw-scene::before {
+  content: "";
+  position: absolute;
+  inset: -9% -4%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #d1e6d7 0%, #dceedf99 47%, transparent 73%);
+}
+
+.dw-scene svg {
+  width: 3.2cqw;
+  height: 3.2cqw;
+  flex: none;
+  stroke-width: 1.75;
+}
+
+.dw-workspace, .dw-assistant {
+  border-radius: 3cqw;
+  border: 1px solid #dce4dc;
+  background: white;
+  box-shadow: 0 3cqw 8cqw -3cqw #153c2930, 0 1cqw 2cqw -1cqw #21382a12;
+}
+
+.dw-workspace {
+  display: grid;
+  grid-template-columns: 10cqw 1fr;
+  grid-template-rows: 10.5cqw 57cqw;
+  width: 94%;
+  overflow: hidden;
+}
+
+.dw-toolbar, .dw-rail, .dw-heading, .dw-documents > div, .dw-assistant > div, .dw-scene span {
+  display: flex;
+  align-items: center;
+}
+
+.dw-toolbar {
+  grid-column: 1 / -1;
+  padding-inline: 2.35cqw 3.5cqw;
+  border-bottom: 1px solid var(--line);
+  gap: 1.75cqw;
+  font-size: 3.5cqw;
+  letter-spacing: -.05em;
+  font-weight: 720;
+}
+
+.dw-toolbar > svg {
+  margin-left: auto;
+  color: #58645c;
+  margin-right: 1.2cqw;
+}
+
+.dw-scene span {
+  justify-content: center;
+  flex: none;
+  color: var(--green);
+  background: #e6f1e9;
+}
+
+.dw-scene .dw-logo, .dw-account {
+  width: 5.3cqw;
+  height: 5.3cqw;
+  border-radius: 50%;
+}
+
+.dw-scene .dw-logo, .dw-question span {
+  background: var(--green);
+  color: white;
+  border-radius: 1.4cqw;
+}
+
+.dw-logo svg { stroke-width: 2.2; width: 3.6cqw; height: 3.6cqw; }
+.dw-rail {
+  flex-direction: column;
+  padding-block: 4.3cqw;
+  gap: 4cqw;
+  color: #707d74;
+  border-right: 1px solid var(--line);
+}
+
+.dw-rail > svg:last-child { margin-top: auto; }
+.dw-rail span {
+  padding: 1.7cqw;
+  margin-block: -1.7cqw;
+  border-radius: 1.5cqw;
+}
+
+.dw-library { background: #f7f9f7; padding: 4cqw; }
+.dw-heading {
+  justify-content: space-between;
+  font-weight: 620;
+  font-size: 3.6cqw;
+  letter-spacing: -.045em;
+  margin-bottom: 3cqw;
+}
+
+.dw-heading span {
+  gap: 1cqw;
+  padding: 1.25cqw 2.2cqw;
+  font-size: 2.15cqw;
+  letter-spacing: -.01em;
+  border-radius: 1.15cqw;
+  background: var(--green);
+  color: white;
+  font-weight: 550;
+}
+
+.dw-heading svg, .dw-question svg { width: 2.65cqw; height: 2.65cqw; }
+.dw-documents {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 1.9cqw;
+  padding-inline: 2.8cqw;
+}
+
+.dw-documents > div { height: 8.5cqw; gap: 1.9cqw; }
+.dw-documents > div + div { border-top: 1px solid var(--line); }
+.dw-documents svg { color: var(--green); }
+.dw-documents svg:last-child { color: #7a867e; }
+.dw-documents span {
+  margin-left: auto;
+  gap: .9cqw;
+  padding: .62cqw 1.5cqw;
+  border-radius: 2cqw;
+  font-size: 1.94cqw;
+}
+
+.dw-documents span::before {
+  content: "";
+  width: .86cqw;
+  height: .86cqw;
+  background: #338354;
+  border-radius: 50%;
+}
+
+.dw-assistant {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 80%;
+  padding: 2.9cqw;
+  border-color: #cdded2;
+  background: linear-gradient(120deg, #fff 40%, #f0f8f1);
+  box-shadow: 0 2.4cqw 6cqw -1.5cqw #143b2933, 0 .5cqw 1cqw #17382108;
+}
+
+.dw-assistant > div:first-child {
+  gap: 1.5cqw;
+  font-size: 2.95cqw;
+  letter-spacing: -.03em;
+  font-weight: 630;
+  color: var(--green);
+  margin-bottom: 2.3cqw;
+}
+
+.dw-assistant > div:first-child svg { width: 3.7cqw; height: 3.7cqw; }
+.dw-question {
+  padding: 1.25cqw 1.25cqw 1.25cqw 2.4cqw;
+  border: 1px solid #d7e1d9;
+  border-radius: 1.75cqw;
+  background: white;
+  justify-content: space-between;
+  gap: 1.5cqw;
+  color: #38453d;
+  font-weight: 450;
+}
+
+.dw-question span { width: 5.5cqw; height: 5.5cqw; }
+.dw-caption { margin-top: 6.5cqw; }
+.dw-caption > span {
+  font: 500 .71rem var(--font-jetbrains), monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.dw-caption a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: clamp(.82rem, 2.75cqw, 1rem);
+}
+
+.dw-caption strong {
+  font-size: 1.05em;
+  font-weight: 680;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: -.025em;
+  padding-right: .85em;
+  border-right: 1px solid #bbc9be;
+  margin-right: .85em;
+  line-height: 1;
+}
+
+.dw-caption a:hover strong {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+@media (max-width: 1090px) {
+  .dw-showcase { margin-left: 3%; }
+}
+
+@media (max-width: 720px) {
+  .dw-showcase { margin: 38px 0 0; }
+}
+
+@container (width < 420px) {
+  .dw-workspace {
+    width: 97%;
+    grid-template-rows: 12cqw 61cqw;
+  }
+  .dw-toolbar { font-size: 4.25cqw; }
+  .dw-scene { font-size: 3.35cqw; }
+  .dw-rail { gap: 4.7cqw; }
+  .dw-heading { font-size: 4.3cqw; }
+  .dw-documents > div { height: 9.8cqw; }
+  .dw-documents svg:last-child { display: none; }
+  .dw-documents span, .dw-heading span { font-size: 2.9cqw; }
+  .dw-assistant { width: 88%; }
+  .dw-assistant > div:first-child { font-size: 3.8cqw; }
+  .dw-question { font-size: 3.2cqw; }
+  .dw-caption > span { font-size: .65rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dw-showcase { animation: dumbwell-enter .55s ease-out; }
+  .dw-assistant { transition: transform .35s ease-out; }
+  .dw-showcase:hover .dw-assistant { transform: translateY(-3px); }
+}
+
+@keyframes dumbwell-enter {
+  from { opacity: 0; transform: translateY(8px); }
+}

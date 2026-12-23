@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import Figures from "./Figures";
+import DumbWellShowcase from "./DumbWellShowcase";
 import { Socials } from "./Socials";
 
 export default function Hero() {
@@ -24,7 +24,7 @@ export default function Hero() {
         </div>
         <Socials includeEmail />
       </div>
-      <Figures />
+      <DumbWellShowcase />
     </section>
   );
 }
