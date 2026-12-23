@@ -1,16 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "100 800",
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -31,7 +33,6 @@ export const metadata: Metadata = {
     "Machine Learning",
     "NLP",
     "Generative AI",
-    "BERT",
     "PyTorch",
     "RAG",
     "pgvector",
@@ -66,8 +67,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`h-full scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-full antialiased selection:bg-[#EBF5F0] selection:text-[#165B33]">
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <body className="antialiased selection:bg-[#d7eadd] selection:text-[#114d36]">
         {children}
       </body>
     </html>
