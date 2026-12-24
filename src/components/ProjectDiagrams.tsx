@@ -1,25 +1,43 @@
+"use client";
+
+import { useState } from "react";
 import { Waves } from "lucide-react";
 
+// The Python consumer includes the newest observation in its 30-reading window.
+const history = [47, 52, 51, 55, 49, 51, 44, 49, 47, 48, 54, 53, 50, 55, 52, 49, 46, 52, 53, 51, 48, 49, 53, 46, 50, 47, 54, 51, 49];
+const examples = { Stable: 52, Spike: 78, Drop: 22 };
+
 export function EventStream() {
+  const [current, setCurrent] = useState(examples.Spike);
+  const readings = [...history, current];
+  const mean = readings.reduce((sum, n) => sum + n, 0) / readings.length;
+  const deviation = Math.sqrt(readings.reduce((sum, n) => sum + (n - mean) ** 2, 0) / readings.length);
+  const score = deviation === 0 ? 0 : (current - mean) / deviation;
+  const flagged = Math.abs(score) > 3;
+  const y = (value: number) => 90 - value;
+  const points = readings.map((n, index) => `${index * 12},${y(n)}`).join(" ");
+
   return (
     <figure className="diagram stream">
-      <figcaption><Waves /> Event stream <span>Example</span></figcaption>
-      <svg viewBox="0 0 460 194" role="img" aria-label="Example event stream with two outliers above the threshold">
-        <defs>
-          <linearGradient id="area" x2="0" y2="1">
-            <stop stopColor="#298960" stopOpacity=".25" />
-            <stop offset="1" stopColor="#298960" stopOpacity="0" />
-          </linearGradient>
-          <path id="signal" d="M0 145 14 132 21 139 35 130 42 147 55 136 68 143 80 122 90 129 101 104 113 35 124 109 134 130 145 124 161 142 175 134 187 151 201 129 217 144 232 118 242 138 253 129 266 142 278 132 287 138 299 124 309 139 320 110 335 12 347 91 363 137 371 128 382 140 391 135 397 149 411 131 426 144 441 121 450 137 460 130" />
-        </defs>
-        <path stroke="#e4e8e4" d="M0 30H460M0 78H460M0 126H460M0 174H460" />
-        <path stroke="#808a83" strokeDasharray="5 5" d="M0 78H460" />
-        <use href="#signal" stroke="var(--green)" strokeWidth="2.5" fill="url(#area)" strokeLinejoin="round" />
-        <g fill="var(--green)" stroke="white" strokeWidth="3">
-          <circle cx="113" cy="35" r="7" /><circle cx="335" cy="12" r="7" />
-        </g>
+      <figcaption><Waves /> Orders per minute <span>Simulation</span></figcaption>
+      <svg viewBox="-5 0 358 80" aria-hidden="true">
+        <rect x="0" y={y(mean + 3 * deviation)} width="348" height={6 * deviation} fill="#e8f2eb" />
+        <path d={`M0 ${y(mean)}h348`} stroke="#759685" strokeDasharray="4 4" />
+        <polyline points={points} stroke="var(--green)" strokeWidth="2" fill="none" strokeLinejoin="round" />
+        <circle cx="348" cy={y(current)} r="4.5" stroke="white" strokeWidth="1.5" fill="var(--green)" />
       </svg>
-      <div className="legend"><span>Outlier</span><span>Threshold</span></div>
+      <div className="reading" aria-live="polite" aria-atomic="true">
+        <span>{current} orders/min</span>
+        <span>z = {score.toFixed(2)}</span>
+        <strong>{flagged ? "Flagged" : "In range"}</strong>
+      </div>
+      <div className="switch" role="group" aria-label="Simulate order volume">
+        {Object.entries(examples).map(([label, value]) => (
+          <button key={label} type="button" aria-pressed={current === value} onClick={() => setCurrent(value)}>
+            {label}
+          </button>
+        ))}
+      </div>
     </figure>
   );
 }

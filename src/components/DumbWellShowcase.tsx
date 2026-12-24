@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Bell, BookOpen, Dumbbell, Ellipsis, FileText, LayoutDashboard,
   QrCode, Send, Settings, Sparkles, Upload, UserRound, Users,
@@ -56,9 +57,9 @@ export default function DumbWellShowcase() {
       </div>
       <figcaption className="dw-caption">
         <span>Featured project</span>
-        <a href="#project-dumbwell">
+        <Link href="/projects/dumbwell">
           <strong>DumbWell</strong> Gym Management Platform
-        </a>
+        </Link>
       </figcaption>
     </figure>
   );

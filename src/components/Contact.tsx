@@ -8,7 +8,7 @@ export default function Contact() {
       <div className="wrap">
         <p className="eyebrow">Contact</p>
         <h2>Let’s connect.</h2>
-        <p className="closing">I’m looking for entry-level roles in machine learning, AI and NLP. If you have an opening or a question about my projects, I’d love to hear from you.</p>
+        <p className="closing">I’m looking for entry-level roles in AI, machine learning, Python development and data science. If you have an opening or a question about my projects, I’d love to hear from you.</p>
         <div className="email-row">
           <a href={`mailto:${email}`}>{email} <ArrowUpRight /></a>
           <CopyEmail email={email} />

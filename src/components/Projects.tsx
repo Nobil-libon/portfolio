@@ -1,19 +1,20 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { github, GitHubIcon } from "./Socials";
 import { EventStream } from "./ProjectDiagrams";
 
 const projects = [
   {
     id: "dumbwell",
-    category: "Generative AI & Platform",
+    category: "Generative AI & Full Stack",
     title: "DumbWell",
     subtitle: "Gym Management Platform with RAG Assistant",
-    description: "Developed a gym management platform and integrated a RAG-based AI assistant for document-based information retrieval.",
+    description: "I built a Flutter app for gym teams to manage memberships, subscriptions and attendance. Its AI assistant answers staff questions using the gym’s own documents.",
     highlights: [
-      "Extracted PDF and text content, split it into semantic chunks and generated embeddings with the Gemini API.",
-      "Used PostgreSQL with pgvector to retrieve relevant passages.",
-      "Implemented role-based access and tenant-level data isolation.",
+      "Split uploaded PDFs and text into passages and generated Gemini embeddings.",
+      "Combined pgvector similarity search with keyword matching to find and cite relevant passages.",
+      "Isolated each gym’s data with role checks and PostgreSQL row-level security.",
     ],
     stack: ["Flutter", "Python", "Supabase", "PostgreSQL", "Gemini API", "Gemini Embeddings", "pgvector"],
     url: "https://dumbwell.in",
@@ -22,15 +23,15 @@ const projects = [
   },
   {
     id: "anomaly",
-    category: "Applied AI & Event Analysis",
+    category: "Python & Applied AI · Team project",
     title: "Streaming Event Anomaly Detector",
-    description: "Developed an application to analyze event data and identify unusual patterns using anomaly detection techniques.",
+    description: "Our team built a Python monitor that detects unusual changes in a simulated stream of orders and explains each incident in plain language.",
     highlights: [
-      "Built FastAPI endpoints for asynchronous event ingestion.",
-      "Flagged outliers using a sliding window threshold.",
-      "Generated incident summaries locally with Ollama and Llama 3.1.",
+      "A queue feeds the Python consumer. FastAPI serves live readings to a React dashboard.",
+      "The detector compares orders per minute with a rolling window of 30 readings and flags deviations beyond three standard deviations.",
+      "Llama 3.1 runs locally through Ollama to explain flagged events. SQLite stores incident records.",
     ],
-    stack: ["Python", "FastAPI", "React", "SQLite", "Ollama", "Llama 3.1"],
+    stack: ["Python", "NumPy", "FastAPI", "React", "SQLite", "Ollama", "Llama 3.1"],
     url: "https://github.com/Nobil-libon/streaming_event_anomaly_detector",
     link: "GitHub repository",
     diagram: <EventStream />,
@@ -40,11 +41,11 @@ const projects = [
     category: "Full-stack development",
     title: "Sastha Food Products",
     subtitle: "E-commerce Platform",
-    description: "Built a full-stack e-commerce platform with product management, customer workflows, order processing, and payment integration.",
+    description: "I built a full-stack storefront for traditional foods, connecting the product catalog, customer accounts, checkout and order management.",
     highlights: [
-      "Built product management tools for the catalog.",
-      "Connected customer workflows to order processing.",
-      "Integrated Razorpay for payments.",
+      "Integrated Google sign-in with customer records in Supabase.",
+      "Built Next.js server actions for product and order management backed by PostgreSQL.",
+      "Connected Razorpay checkout to server-side payment verification and order updates.",
     ],
     stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Razorpay"],
     url: "https://sasthafoodproducts.in",
@@ -73,9 +74,16 @@ function Project({ project, index }: { project: typeof projects[number]; index: 
           {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
         </ul>
         <p className="stack">{project.stack.map((name) => <span key={name}>{name}</span>)}</p>
-        <a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer">
-          {!project.screenshot && <GitHubIcon />}{project.link} <ArrowUpRight size={16} />
-        </a>
+        <div className="project-actions">
+          {project.id === "dumbwell" && (
+            <Link className="button primary" href="/projects/dumbwell">
+              Read case study <ArrowRight size={16} />
+            </Link>
+          )}
+          <a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer">
+            {!project.screenshot && <GitHubIcon />}{project.link} <ArrowUpRight size={16} />
+          </a>
+        </div>
       </div>
     </article>
   );
@@ -85,7 +93,7 @@ export default function Projects() {
   return (
     <section id="projects" className="wrap section">
       <div className="section-title">
-        <h2>Selected Projects <sup>{String(projects.length).padStart(2, "0")}</sup></h2>
+        <h2>Featured Projects <sup>{String(projects.length).padStart(2, "0")}</sup></h2>
         <a className="text-link" href={github} target="_blank" rel="noopener noreferrer">
           View GitHub <ArrowUpRight size={16} />
         </a>

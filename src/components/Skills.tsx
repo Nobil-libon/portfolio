@@ -1,67 +1,25 @@
-interface SkillCategory {
-  title: string;
-  skills: string[];
-}
-
-const SKILL_CATEGORIES: SkillCategory[] = [
-  {
-    title: "Programming & Data Analysis",
-    skills: ["Python", "SQL", "NumPy", "Pandas", "Matplotlib"],
-  },
+const categories = [
+  { title: "Programming", skills: ["Python", "SQL"] },
+  { title: "Data Science", skills: ["NumPy", "Pandas", "Matplotlib"] },
   {
     title: "Machine Learning",
     skills: [
-      "Scikit-learn",
-      "Supervised Learning",
-      "Classification",
-      "Regression",
-      "KNN",
-      "Random Forest",
-      "SVM",
-      "Cross-Validation",
-      "Regularization",
-      "Feature Scaling",
-      "Categorical Encoding",
-    ],
-  },
-  {
-    title: "Deep Learning & NLP",
-    skills: [
-      "PyTorch",
-      "Hugging Face Transformers",
-      "NLP",
-      "Tokenization",
-      "Text Preprocessing",
-      "Fine-Tuning",
+      "Scikit-learn", "Regression", "Classification", "Random Forest",
+      "Model Evaluation", "Cross-Validation", "PyTorch", "NLP", "Hugging Face Transformers",
     ],
   },
   {
     title: "Generative AI",
     skills: [
-      "RAG",
-      "LLMs",
-      "Gemini API",
-      "Vector Embeddings",
-      "Semantic Search",
-      "pgvector",
-      "Prompt Engineering",
-      "Ollama",
+      "Large Language Models", "RAG", "Embeddings", "Vector Databases",
+      "Semantic Search", "Gemini API", "Ollama",
     ],
   },
   {
-    title: "Backend & Tools",
-    skills: [
-      "FastAPI",
-      "REST APIs",
-      "PostgreSQL",
-      "MySQL",
-      "SQLite",
-      "Supabase",
-      "Git",
-      "GitHub",
-      "Docker",
-    ],
+    title: "Backend & Databases",
+    skills: ["FastAPI", "PostgreSQL", "pgvector", "Supabase", "REST APIs", "SQLite"],
   },
+  { title: "Tools", skills: ["Git", "GitHub", "Docker"] },
 ];
 
 export default function Skills() {
@@ -69,7 +27,7 @@ export default function Skills() {
     <section className="wrap section" id="skills">
       <h2>Technical Skills</h2>
       <dl>
-        {SKILL_CATEGORIES.map(({ title, skills }) => (
+        {categories.map(({ title, skills }) => (
           <div key={title}>
             <dt>{title}</dt>
             <dd>{skills.map((skill) => <span key={skill}>{skill}</span>)}</dd>

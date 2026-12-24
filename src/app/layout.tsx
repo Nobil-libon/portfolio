@@ -22,52 +22,28 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const title = "Nobil S. | AI/ML Engineering & Python Development";
+const description =
+  "Explore Nobil S.’s Python, SQL and AI projects, from a RAG assistant for gym staff to streaming anomaly detection and full-stack e-commerce.";
+
 export const metadata: Metadata = {
-  title: "Nobil S. — AI & Data Science Student | Aspiring AI/ML Engineer",
-  description:
-    "Portfolio of Nobil S., a final-year B.Tech Artificial Intelligence and Data Science student (CGPA: 8.05). Building practical solutions with Machine Learning, NLP, and Generative AI.",
-  keywords: [
-    "Nobil S.",
-    "AI & Data Science Student",
-    "Aspiring AI/ML Engineer",
-    "Machine Learning",
-    "NLP",
-    "Generative AI",
-    "PyTorch",
-    "RAG",
-    "pgvector",
-    "Python",
-    "FastAPI",
-    "Portfolio",
-  ],
+  metadataBase: new URL("https://nobil.dumbwell.in"),
+  title,
+  description,
+  alternates: { canonical: "/" },
   authors: [{ name: "Nobil S.", url: "https://github.com/Nobil-libon" }],
   creator: "Nobil S.",
   openGraph: {
-    title: "Nobil S. — AI & Data Science Student | Aspiring AI/ML Engineer",
-    description:
-      "Building practical solutions with Machine Learning and AI. Final-year B.Tech AI & Data Science student.",
-    type: "website",
-    locale: "en_IN",
+    title, description, url: "/", type: "website", locale: "en_IN",
+    siteName: "Nobil S.", images: [{ url: "/portfolio.png", width: 1200, height: 630, alt: title }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Nobil S. — AI & Data Science Student | Aspiring AI/ML Engineer",
-    description:
-      "Building practical solutions with Machine Learning and AI. Final-year B.Tech AI & Data Science student.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: "summary_large_image", title, description, images: ["/portfolio.png"] },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} data-scroll-behavior="smooth">
       <body className="antialiased selection:bg-[#d7eadd] selection:text-[#114d36]">
         {children}
       </body>
